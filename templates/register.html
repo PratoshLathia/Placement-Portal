@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+        <div class="card bg-dark text-light border-secondary p-4" style="width: 400px;">
+
+            <h3 class="text-center mb-4">Create Account</h3>
+
+            <form action="{{ url_for('auth.register') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <input type="text" name="name" class="form-control" maxlength="100" placeholder="Full Name" required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="email" name="email" class="form-control" maxlength="120" autocomplete="email" placeholder="Email" required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="password" name="password" minlength="8" maxlength="128" autocomplete="new-password" class="form-control" placeholder="Password (at least 8 characters)" required>
+                </div>
+
+                <div class="mb-3">
+                    {# Public registration offers student and company roles only. #}
+                    <select name="role" class="form-select" required>
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="company">Company</option>
+                    </select>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success">Register</button>
+                </div>
+            </form>
+
+            <p class="text-center mt-3 mb-0">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}" class="text-info">Login</a>
+            </p>
+
+        </div>
+    </div>
+
+{% endblock %}

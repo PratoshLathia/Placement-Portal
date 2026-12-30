@@ -1,0 +1,12 @@
+<p class="mb-1"><b>Minimum CGPA:</b> {{ job.min_cgpa if job.min_cgpa is not none else 'None' }}</p>
+<p class="mb-1"><b>Eligible department:</b> {{ job.eligible_department or 'All departments' }}</p>
+<p>
+    <b>Deadline:</b> {{ job.deadline.strftime('%d %b %Y') ~ ' (IST)' if job.deadline else 'No deadline' }}
+    {# The deadline_status filter supplies the same deadline labels used by the backend. #}
+    {% if job.deadline %}
+        {% set deadline_label = job|deadline_status %}
+        <span class="badge {% if deadline_label == 'Expired' %}bg-danger{% elif deadline_label == 'Closing soon' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+            {{ deadline_label }}
+        </span>
+    {% endif %}
+</p>

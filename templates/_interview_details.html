@@ -1,0 +1,12 @@
+{# Reuse this section wherever scheduled interview details are displayed. #}
+{% if app.interview_date %}
+    <div class="border border-info rounded p-3 mt-3 mb-3">
+        <h6 class="text-info mb-2">Scheduled interview</h6>
+
+        <div><b>Time:</b> {{ app.interview_date.strftime('%d %b %Y, %I:%M %p') }} IST</div>
+
+        <div><b>Mode:</b> {{ app.interview_mode }}</div>
+
+        <div class="text-break" style="white-space: pre-wrap;">{{ app.interview_details }}</div>
+    </div>
+{% endif %}

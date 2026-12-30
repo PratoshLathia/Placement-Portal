@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Placement Analytics{% endblock %}
+
+{% block content %}
+
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div><h2 class="mb-1">Placement analytics</h2><p class="text-secondary mb-0">Current recruitment and selection statistics</p></div>
+            <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-outline-info">Back to dashboard</a>
+        </div>
+
+        <div class="row g-3 mb-4">
+            {# Generate the summary cards from the statistics prepared by the backend. #}
+            {% for label, value in [('Registered students', stats.total_students), ('Selected students', stats.selected_students),
+                ('Selection rate', stats.selection_rate ~ '%'), ('Registered companies', stats.total_companies),
+                ('Jobs', stats.total_jobs), ('Applications', stats.total_applications)] %}
+                <div class="col-6 col-lg-4">
+                    <div class="card bg-dark text-light border-secondary h-100 p-3">
+                        <span class="text-secondary">{{ label }}</span><h3 class="my-2 text-info">{{ value }}</h3>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-lg-7">
+                <div class="card bg-dark text-light border-secondary p-4 h-100">
+                    <h4 class="mb-3">Department-wise selection rate</h4>
+
+                    {# Use each department selection rate for the progress-bar width. #}
+                    {% for row in stats.departments %}
+                        <div class="d-flex justify-content-between gap-2 mb-1">
+                            <span>{{ row.department }}</span>
+                            <span>{{ row.selected }}/{{ row.students }} ({{ row.rate }}%)</span>
+                        </div>
+
+                        <div class="progress mb-3" role="progressbar" aria-label="{{ row.department }} selection rate"
+                            aria-valuenow="{{ row.rate }}" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-info" style="width: {{ row.rate }}%"></div>
+                        </div>
+                    {% else %}
+                        <p class="text-secondary">No registered students yet.</p>
+                    {% endfor %}
+
+                    <small class="text-secondary">Each selected student is counted once, even if selected for multiple jobs. Includes all registered students.</small>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card bg-dark text-light border-secondary p-4 h-100">
+                    <h4 class="mb-3">Application status</h4>
+
+                    {% for status, count in stats.statuses.items() %}
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary">
+                            <span>{{ status }}</span><strong>{{ count }}</strong>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-dark text-light border-secondary p-4">
+            <h4 class="mb-2">Export reports</h4>
+
+            <p class="text-secondary">Download CSV files for analysis in Excel or other spreadsheet software.</p>
+
+            <div class="d-flex flex-wrap gap-2">
+                {# Create one download link per supported CSV report. #}
+                {% for report, label in reports.items() %}
+                    <a class="btn btn-outline-info" href="{{ url_for('admin.export_report', report=report) }}">{{ label }} CSV</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

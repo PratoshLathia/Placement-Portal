@@ -1,0 +1,31 @@
+{# Shared optional eligibility fields for both the new-job and edit-job forms. #}
+<hr class="border-secondary">
+<h5 class="mb-3">Eligibility &amp; deadline</h5>
+
+<div class="mb-3">
+    <label class="form-label" for="min_cgpa">Minimum CGPA (optional)</label>
+    <input id="min_cgpa" name="min_cgpa" type="number" min="0" max="10" step="any"
+        class="form-control" value="{{ job.min_cgpa if job and job.min_cgpa is not none else '' }}"
+        placeholder="No minimum">
+</div>
+
+<div class="mb-3">
+    <label class="form-label" for="eligible_department">Eligible department (optional)</label>
+    <input id="eligible_department" name="eligible_department" list="department-options" maxlength="100"
+        class="form-control" value="{{ job.eligible_department or '' if job else '' }}"
+        placeholder="All departments if blank">
+    {# Suggest existing department names while still allowing manual entry. #}
+    <datalist id="department-options">
+        {% for department in departments %}
+            <option value="{{ department }}"></option>
+        {% endfor %}
+    </datalist>
+    <small class="form-text text-light">Choose an existing department name, or leave blank for all.</small>
+</div>
+
+<div class="mb-3">
+    <label class="form-label" for="deadline">Application deadline (optional)</label>
+    <input id="deadline" name="deadline" type="date" class="form-control"
+        value="{{ job.deadline.isoformat() if job and job.deadline else '' }}">
+    <small class="form-text text-light">Open through the selected date, until midnight IST. Leave blank for no deadline.</small>
+</div>

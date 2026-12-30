@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Company Profile{% endblock %}
+
+{% block content %}
+
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+        <div class="card bg-dark text-light border-secondary p-4" style="max-width: 500px; width: 100%;">
+
+            <h3 class="text-center mb-4">Company Profile</h3>
+
+            {# The same form creates a missing profile or updates an existing one. #}
+            <form action="{{ url_for('company.company_profile') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <input type="text" name="company_name" value="{{ company.company_name if company and company.company_name is not none else '' }}" class="form-control" placeholder="Company Name" required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" name="industry" value="{{ company.industry if company and company.industry is not none else '' }}" class="form-control" placeholder="Industry" required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="url" name="website" value="{{ company.website if company and company.website is not none else '' }}" class="form-control" placeholder="Website" required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" name="location" value="{{ company.location if company and company.location is not none else '' }}" class="form-control" placeholder="Location" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-info">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

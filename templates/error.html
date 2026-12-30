@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ code }} | Placement Portal{% endblock %}
+
+{% block content %}
+
+    <div class="card bg-dark text-light border-secondary p-4 mx-auto text-center" style="max-width: 600px;">
+        <h3>{{ code }}</h3>
+        <p>{{ message }}</p>
+
+        {# Return signed-in users to their dashboard and other visitors to the home page. #}
+        {% if session.get('user_id') and session.get('role') in ('admin', 'student', 'company') %}
+            <a href="{{ url_for(session['role'] ~ '.' ~ session['role'] ~ '_dashboard') }}" class="btn btn-info align-self-center">Return to Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('auth.index') }}" class="btn btn-info align-self-center">Return Home</a>
+        {% endif %}
+    </div>
+
+{% endblock %}

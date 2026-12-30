@@ -1,0 +1,12 @@
+{# Only shortlisted candidates can have interview actions. #}
+{% if app.status == 'Shortlisted' %}
+    <a href="{{ url_for('company.schedule_interview', app_id=app.id) }}" class="btn btn-info btn-sm">
+        {{ 'Reschedule interview' if app.interview_date else 'Schedule interview' }}
+    </a>
+    {% if app.interview_date %}
+        <form method="POST" action="{{ url_for('company.cancel_interview', app_id=app.id) }}" class="d-inline-block m-0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Cancel interview</button>
+        </form>
+    {% endif %}
+{% endif %}
